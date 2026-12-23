@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheels-cyberops"
+version = "0.1.0"
+description = "A controlled Linux cybersecurity operations CLI"
+readme = "readme.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0,<3",
+    "typer>=0.12,<1",
+    "rich>=13,<14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+]
+
+[project.scripts]
+wheels = "src.cli.interface:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
